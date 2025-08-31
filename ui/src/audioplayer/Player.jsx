@@ -19,6 +19,7 @@ import AudioTitle from './AudioTitle'
 import {
   clearQueue,
   currentPlaying,
+  setAudioInstance,
   setPlayMode,
   setVolume,
   syncQueue,
@@ -41,7 +42,7 @@ const Player = () => {
   const [startTime, setStartTime] = useState(null)
   const [scrobbled, setScrobbled] = useState(false)
   const [preloaded, setPreload] = useState(false)
-  const [audioInstance, setAudioInstance] = useState(null)
+  const [audioInstance, _setAudioInstance] = useState(null)
   const isDesktop = useMediaQuery('(min-width:810px)')
   const isMobilePlayer =
     /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
@@ -277,6 +278,14 @@ const Player = () => {
     })
   }, [dispatch])
 
+  const handleSetAudioInstance = useCallback(
+    (instance) => {
+      _setAudioInstance(instance)
+      dispatch(setAudioInstance(instance))
+    },
+    [dispatch],
+  )
+
   if (!visible) {
     document.title = 'Navidrome'
   }
@@ -307,7 +316,7 @@ const Player = () => {
         onAudioEnded={onAudioEnded}
         onCoverClick={onCoverClick}
         onBeforeDestroy={onBeforeDestroy}
-        getAudioInstance={setAudioInstance}
+        getAudioInstance={handleSetAudioInstance}
       />
       <GlobalHotKeys handlers={handlers} keyMap={keyMap} allowChanges />
     </ThemeProvider>

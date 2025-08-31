@@ -7,6 +7,12 @@ export const PLAYER_PLAY_TRACKS = 'PLAYER_PLAY_TRACKS'
 export const PLAYER_CURRENT = 'PLAYER_CURRENT'
 export const PLAYER_SET_VOLUME = 'PLAYER_SET_VOLUME'
 export const PLAYER_SET_MODE = 'PLAYER_SET_MODE'
+export const PLAYER_SET_AUDIO_INSTANCE = 'PLAYER_SET_AUDIO_INSTANCE'
+
+export const setAudioInstance = (audioInstance) => ({
+  type: PLAYER_SET_AUDIO_INSTANCE,
+  data: { audioInstance },
+})
 
 export const setTrack = (data) => ({
   type: PLAYER_SET_TRACK,

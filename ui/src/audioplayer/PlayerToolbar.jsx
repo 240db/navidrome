@@ -5,6 +5,8 @@ import { GlobalHotKeys } from 'react-hotkeys'
 import IconButton from '@material-ui/core/IconButton'
 import { useMediaQuery } from '@material-ui/core'
 import { RiSaveLine } from 'react-icons/ri'
+import { FiMaximize } from 'react-icons/fi'
+import { Link } from 'react-router-dom'
 import { LoveButton, useToggleLove } from '../common'
 import { openSaveQueueDialog } from '../actions'
 import { keyMap } from '../hotkeys'
@@ -77,6 +79,18 @@ const PlayerToolbar = ({ id, isRadio }) => {
   const buttonClass = isDesktop ? classes.button : classes.mobileButton
   const listItemClass = isDesktop ? classes.toolbar : classes.mobileListItem
 
+  const visualizerButton = (
+    <IconButton
+      component={Link}
+      to="/visualizer"
+      size={isDesktop ? 'small' : undefined}
+      data-testid="visualizer-button"
+      className={buttonClass}
+    >
+      <FiMaximize className={!isDesktop ? classes.mobileIcon : undefined} />
+    </IconButton>
+  )
+
   const saveQueueButton = (
     <IconButton
       size={isDesktop ? 'small' : undefined}
@@ -104,11 +118,13 @@ const PlayerToolbar = ({ id, isRadio }) => {
       <GlobalHotKeys keyMap={keyMap} handlers={handlers} allowChanges />
       {isDesktop ? (
         <li className={`${listItemClass} item`}>
+          {visualizerButton}
           {saveQueueButton}
           {loveButton}
         </li>
       ) : (
         <>
+          <li className={`${listItemClass} item`}>{visualizerButton}</li>
           <li className={`${listItemClass} item`}>{saveQueueButton}</li>
           <li className={`${listItemClass} item`}>{loveButton}</li>
         </>

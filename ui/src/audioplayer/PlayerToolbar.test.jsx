@@ -1,5 +1,6 @@
 import React from 'react'
 import { render, screen, fireEvent, cleanup } from '@testing-library/react'
+import { MemoryRouter } from 'react-router-dom'
 import { useMediaQuery } from '@material-ui/core'
 import { useGetOne } from 'react-admin'
 import { useDispatch } from 'react-redux'
@@ -62,13 +63,14 @@ describe('<PlayerToolbar />', () => {
     })
 
     it('renders desktop toolbar with both buttons', () => {
-      render(<PlayerToolbar id="song-1" />)
+      render(<PlayerToolbar id="song-1" />, { wrapper: MemoryRouter })
 
       // Both buttons should be in a single list item
       const listItems = screen.getAllByRole('listitem')
       expect(listItems).toHaveLength(1)
 
       // Verify both buttons are rendered
+      expect(screen.getByTestId('visualizer-button')).toBeInTheDocument()
       expect(screen.getByTestId('save-queue-button')).toBeInTheDocument()
       expect(screen.getByTestId('love-button')).toBeInTheDocument()
 
@@ -77,7 +79,7 @@ describe('<PlayerToolbar />', () => {
     })
 
     it('disables save queue button when isRadio is true', () => {
-      render(<PlayerToolbar id="song-1" isRadio={true} />)
+      render(<PlayerToolbar id="song-1" isRadio={true} />, { wrapper: MemoryRouter })
 
       const saveQueueButton = screen.getByTestId('save-queue-button')
       expect(saveQueueButton).toBeDisabled()
@@ -86,14 +88,14 @@ describe('<PlayerToolbar />', () => {
     it('disables love button when conditions are met', () => {
       useGetOne.mockReturnValue({ data: mockSongData, loading: true })
 
-      render(<PlayerToolbar id="song-1" />)
+      render(<PlayerToolbar id="song-1" />, { wrapper: MemoryRouter })
 
       const loveButton = screen.getByTestId('love-button')
       expect(loveButton).toBeDisabled()
     })
 
     it('opens save queue dialog when save button is clicked', () => {
-      render(<PlayerToolbar id="song-1" />)
+      render(<PlayerToolbar id="song-1" />, { wrapper: MemoryRouter })
 
       const saveQueueButton = screen.getByTestId('save-queue-button')
       fireEvent.click(saveQueueButton)
@@ -110,13 +112,14 @@ describe('<PlayerToolbar />', () => {
     })
 
     it('renders mobile toolbar with buttons in separate list items', () => {
-      render(<PlayerToolbar id="song-1" />)
+      render(<PlayerToolbar id="song-1" />, { wrapper: MemoryRouter })
 
       // Each button should be in its own list item
       const listItems = screen.getAllByRole('listitem')
-      expect(listItems).toHaveLength(2)
+      expect(listItems).toHaveLength(3)
 
       // Verify both buttons are rendered
+      expect(screen.getByTestId('visualizer-button')).toBeInTheDocument()
       expect(screen.getByTestId('save-queue-button')).toBeInTheDocument()
       expect(screen.getByTestId('love-button')).toBeInTheDocument()
 
@@ -126,7 +129,7 @@ describe('<PlayerToolbar />', () => {
     })
 
     it('disables save queue button when isRadio is true', () => {
-      render(<PlayerToolbar id="song-1" isRadio={true} />)
+      render(<PlayerToolbar id="song-1" isRadio={true} />, { wrapper: MemoryRouter })
 
       const saveQueueButton = screen.getByTestId('save-queue-button')
       expect(saveQueueButton).toBeDisabled()
@@ -135,7 +138,7 @@ describe('<PlayerToolbar />', () => {
     it('disables love button when conditions are met', () => {
       useGetOne.mockReturnValue({ data: mockSongData, loading: true })
 
-      render(<PlayerToolbar id="song-1" />)
+      render(<PlayerToolbar id="song-1" />, { wrapper: MemoryRouter })
 
       const loveButton = screen.getByTestId('love-button')
       expect(loveButton).toBeDisabled()
@@ -146,18 +149,18 @@ describe('<PlayerToolbar />', () => {
     it('renders global hotkeys in both layouts', () => {
       // Test desktop layout
       useMediaQuery.mockReturnValue(true)
-      render(<PlayerToolbar id="song-1" />)
+      render(<PlayerToolbar id="song-1" />, { wrapper: MemoryRouter })
       expect(screen.getByTestId('global-hotkeys')).toBeInTheDocument()
 
       // Cleanup and test mobile layout
       cleanup()
       useMediaQuery.mockReturnValue(false)
-      render(<PlayerToolbar id="song-1" />)
+      render(<PlayerToolbar id="song-1" />, { wrapper: MemoryRouter })
       expect(screen.getByTestId('global-hotkeys')).toBeInTheDocument()
     })
 
     it('disables buttons when id is not provided', () => {
-      render(<PlayerToolbar />)
+      render(<PlayerToolbar />, { wrapper: MemoryRouter })
 
       const loveButton = screen.getByTestId('love-button')
       expect(loveButton).toBeDisabled()
